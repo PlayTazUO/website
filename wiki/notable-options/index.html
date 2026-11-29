@@ -128,12 +128,16 @@
 <p><strong>Swap equipped items on paperdoll drop</strong>: Paperdoll options. On by default (global) — dropping a wearable onto a paperdoll slot that already holds an item now unequips the existing item and equips the dropped one instead of doing nothing. A per-server sub-option, <strong>Use KR equip packet for swaps</strong> (off by default), uses the KR equip macro packet (0xEC) instead of the queue-based pickup/drop sequence — faster, but only works on servers that support it.</p>
 <p><strong>Stack health bars</strong>: Health Bars options. Automatically opened last-attack health bars are offset/stacked instead of opening on top of each other. Mutually exclusive with “Update one bar as last attack”, and gains an <strong>Anchor health bars</strong> sub-option to keep the stacked bars anchored together. The last-attack health bar options now live in their own section under Options > Health Bars.</p>
 <p><strong>System chat message width</strong>: Chat > Speech. Controls how wide system chat messages get before wrapping (defaults to the previous 320px).</p>
-<p><strong>Quick heal/cure action</strong>: Health Bars (and the Assistant > General tab). Chooses what the health-bar quick heal/cure buttons do — Bandage, Heal, Greater Heal, Cure, Arch Cure, Remove Curse, Close Wounds, or Cleansing Winds.</p>
+<p><strong>Quick heal/cure action</strong>: Health Bars (and the Assistant > General tab). Chooses what the health-bar quick heal/cure buttons do — Bandage, Heal, Greater Heal, Cure, Arch Cure, Remove Curse, Close Wounds, Cleansing Winds, or Cleanse By Fire.</p>
 <p><strong>Auto unequip for spells / for potions</strong>: Assistant > General. The old combined “Auto unequip for actions” option is split into separate settings for <strong>spells</strong> and <strong>potions</strong>.</p>
 <p><strong>Nameplate Warmode filter</strong>: Only show mobiles that are currently in war mode. See <a href="https://tazuo.org/?q=nameplate+options">Nameplate Options</a>.</p>
 <p><strong>Tooltips near screen edges</strong>: Tooltips now dynamically flip their render position when close to a screen edge so they stay fully on-screen.</p>
 <p><strong>Show resurrection waypoints</strong>: World Map display filter — draws server-sent healer waypoints as orange dots with their names on hover. See <a href="https://tazuo.org/?q=world+map">World Map</a>.</p>
-<p><strong>Config conflict prompt details</strong>: When a shared config file changes on disk, the save-conflict prompt now lists exactly which settings differ (old and new values), and its buttons are shortened to fit on Windows.</p>
+<p><strong>Config conflict prompt details</strong>: When a shared config file changes on disk, the save-conflict
+prompt summarizes the number of changed, disk-only and session-only settings and names the disk
+version’s modified time. A <strong>View diff</strong> button opens a self-contained HTML report with a
+field-by-field table and a GitHub-style unified diff; choosing <strong>Keep session</strong> keeps the disk
+copy in the backups folder.</p>
 <p><strong>Lightning flash</strong>: Video > Lighting. On by default — lightning lights the whole scene with
 a brief double flash, without changing the server or custom light level. Turn it off to keep
 lighting steady during storms. See <a href="https://tazuo.org/?q=weather">Weather</a>.</p>
@@ -162,6 +166,17 @@ the server sends it. A remembered or permanently pinned position no longer overr
 <p><strong>Network stats</strong>: <code dir="auto">Top bar -> More</code> -> <strong>NetStats</strong>. It now shows the last ping beside the
 average, total packets in/out, and falls back to an ICMP ping when the server does not
 answer the protocol ping. See <a href="https://tazuo.org/?q=ingame+tools">Ingame Tools</a>.</p>
+<p><strong>Hovered nameplates follow their mobile</strong>: Nameplate settings. Off by default — a hovered
+nameplate stays under the mouse while you or the mobile walk, so it is easy to click; turn it on
+to keep it following the mobile. See <a href="https://tazuo.org/?q=nameplate+options">Nameplate Options</a>.</p>
+<p><strong>Options search results</strong>: <code dir="auto">Misc</code> > Options search. <strong>Inline search results</strong> controls whether
+result rows show the setting’s own control (<strong>Never</strong>, Conservative, Balanced, Aggressive), and
+<strong>Explain non-obvious matches</strong> shows which keyword matched. See
+<a href="https://tazuo.org/?q=options+window">Options Window</a>.</p>
+<p><strong>Modern windows don’t resize while dragging an item</strong>: Holding an item no longer resizes a
+modern window when you drag over its edges. The title-bar reset-size button now appears only
+after a window has actually been manually resized (or restored with a saved size), and
+disappears when clicked to return it to automatic sizing.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="global--server--account-scoped-settings">Global / server / account scoped settings</h2><a class="sl-anchor-link" href="#global--server--account-scoped-settings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">Section titled “Global / server / account scoped settings”</span></a></div>
 <p>TazUO now stores some settings outside the per-character profile so they apply more
 broadly:</p>

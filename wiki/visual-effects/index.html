@@ -170,10 +170,17 @@ using the object again restarts the clock.</li>
 nothing until it fires).</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="profiles-tab">Profiles tab</h2><a class="sl-anchor-link" href="#profiles-tab"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">Section titled “Profiles tab”</span></a></div>
 <p>The Profiles tab is the library of <strong>looks</strong> (profiles). A profile is a list of layers
-drawn back-to-front, each layer an effect technique (tint, blur, radial blur, or
-chromatic aberration) with its own blend mode. Profiles also carry their own <strong>fade</strong>
+drawn back-to-front, each layer an effect technique (tint, blur, radial blur, chromatic
+aberration, or saturation) with its own blend mode. Profiles also carry their own <strong>fade</strong>
 in/out timing and an optional <strong>shake</strong> envelope (trauma, duration, ramp up/down,
 gradient, curve, frequency).</p>
+<p>A <strong>saturation</strong> layer pulls the scene’s colour toward one value: <code dir="auto">1</code> leaves it untouched,
+<code dir="auto">0</code> drains it to grey, above <code dir="auto">1</code> pushes it past its real colour, and below <code dir="auto">0</code> lands on the
+opposite colour. One sample per pixel makes it the cheapest technique that reads the frame.
+A <strong>radial blur</strong> layer also gained <strong>Swirl</strong>, which twists the streaks into a spiral on their
+way to the centre (<code dir="auto">0</code> is straight rays and the cheapest case; negative turns the other way).
+The <strong>Reach</strong> shape knob now documents that <code dir="auto">1</code> reaches the centre but leaves a small hole —
+set it to <code dir="auto">1 + Feather</code> or more to cover the screen evenly.</p>
 <p>A profile is a shared pool item — editing one changes every rule that points at it.
 Copying a built-in profile produces an ordinary user profile you can edit freely.</p>
 <p>The client ships these built-in profiles:</p>
@@ -185,6 +192,7 @@ Copying a built-in profile produces an ordinary user profile you can edit freely
 <li><strong>Concussion</strong> — struck-head blur with a shake</li>
 <li><strong>Tunnel vision</strong> — vignette narrowing</li>
 <li><strong>Death</strong> — death-screen effect</li>
+<li><strong>Desaturate</strong> — drains the colour out of the scene</li>
 <li><strong>Earthquake rumble</strong> — pure screen shake with no drawn layer</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="how-effects-are-scoped">How effects are scoped</h2><a class="sl-anchor-link" href="#how-effects-are-scoped"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">Section titled “How effects are scoped”</span></a></div>
@@ -193,10 +201,12 @@ draw <strong>over everything</strong> including the UI. A profile’s <code dir=
 its draw scope and whether its shake displaces the window or just the viewport.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="scripting-legion">Scripting (Legion)</h2><a class="sl-anchor-link" href="#scripting-legion"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">Section titled “Scripting (Legion)”</span></a></div>
 <p>Legion scripts can reach the same system through <code dir="auto">API.VisualEffects</code>: start any of the
-built-in looks by its stable id, compose custom effect profiles (tint, blur, radial blur,
-chromatic aberration, noise fields), and trigger screen shake. Scripts <strong>cannot turn the
-system on</strong> — the user’s switches here always win, and <code dir="auto">Start</code>/<code dir="auto">StartShake</code> return <code dir="auto">0</code>
-while they are off. Effects are removed when the script stops or you leave the world.
+built-in looks by its stable id (including <strong>Desaturate</strong>), compose custom effect profiles
+(tint, blur, radial blur, chromatic aberration, saturation, noise fields), and trigger screen
+shake. <code dir="auto">NewSaturationLayer()</code> returns a layer set to the client’s fully-drained default, and
+scripted radial blur layers expose <code dir="auto">Swirl</code>. Scripts <strong>cannot turn the system on</strong> — the user’s
+switches here always win, and <code dir="auto">Start</code>/<code dir="auto">StartShake</code> return <code dir="auto">0</code> while they are off. Effects are
+removed when the script stops or you leave the world.
 See <a href="https://tazuo.org/?q=legion+scripting">Legion Scripting</a> and the generated
 <code dir="auto">ApiVisualEffects</code> reference for the full API.</p>
 <p>The same photosensitive-epilepsy warning applies to scripted effects, and scripts can

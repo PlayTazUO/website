@@ -99,7 +99,9 @@ list must remain. The selected list is remembered per profile.</p>
 <p>Each entry matches by:</p>
 <ul>
 <li><strong>Graphic</strong> (set <code dir="auto">-1</code> to match any graphic) and <strong>Hue</strong> (<code dir="auto">-1</code>/any)</li>
-<li>Optional <strong>Regex</strong> (matches against the item’s name and properties, via an Edit Regex dialog)</li>
+<li>Optional <strong>Regex</strong> (matches against the item’s name and properties, via an Edit Regex dialog).
+A pattern that does not compile is logged and treated as never matching, and the editor warns
+you in-game and clears the field instead of letting the invalid pattern crash the client.</li>
 <li><strong>Priority</strong> (Low / Normal / High) — determines the order items are processed</li>
 <li><strong>Max</strong> — maximum number of matching items to keep in the destination container
 (counts items already in the destination; <code dir="auto">0</code> = no limit)</li>
