@@ -1,0 +1,184 @@
+---
+/**
+ * Commit stats pulled from the GitHub API **at build time**.
+ *
+ * The numbers are baked into the generated HTML, so there is no client-side
+ * request, no rate limit exposure to visitors, and no layout shift. They
+ * refresh whenever the site is rebuilt.
+ *
+ * To raise the API rate limit in CI, expose a token as `GITHUB_TOKEN`.
+ */
+interface Props {
+  repo?: string;
+  branch?: string;
+  /** Short window, in days. */
+  days?: number;
+  /** Long window, in days. */
+  yearDays?: number;
+}
+
+const {
+  repo = "PlayTazUO/TazUO",
+  branch = "dev",
+  days = 30,
+  yearDays = 365,
+} = Astro.props;
+
+interface Stats {
+  pastYear: number;
+  recent: number;
+  lastCommit: string | null;
+}
+
+const headers: Record<string, string> = {
+  Accept: "application/vnd.github+json",
+  "X-GitHub-Api-Version": "2022-11-28",
+  "User-Agent": "tazuo-website",
+};
+
+const token = process.env.GITHUB_TOKEN;
+if (token) headers.Authorization = `Bearer ${token}`;
+
+/** Total entries from a paginated GitHub response, using the `Link` header. */
+function countFrom(response: Response, items: unknown): number {
+  const last = response.headers.get("link")?.match(/[?&]page=(\d+)>;\s*rel="last"/);
+  if (last) return Number(last[1]);
+  return Array.isArray(items) ? items.length : 0;
+}
+
+/* Cache keeps `astro dev` from hammering the API on every reload. */
+const CACHE_TTL = 10 * 60 * 1000;
+let cache: { key: string; stats: Stats; at: number } | undefined;
+const cacheKey = `${repo}@${branch}:${days}/${yearDays}`;
+
+async function fetchStats(): Promise<Stats | null> {
+  if (cache?.key === cacheKey && Date.now() - cache.at < CACHE_TTL) return cache.stats;
+
+  const sinceDate = (windowDays: number) =>
+    new Date(Date.now() - windowDays * 24 * 60 * 60 * 1000).toISOString();
+  const base = `https://api.github.com/repos/${repo}/commits`;
+  const options = { headers, signal: AbortSignal.timeout(8000) };
+
+  try {
+    const [yearRes, recentRes] = await Promise.all([
+      fetch(`${base}?per_page=1&sha=${branch}&since=${sinceDate(yearDays)}`, options),
+      fetch(`${base}?per_page=1&sha=${branch}&since=${sinceDate(days)}`, options),
+    ]);
+
+    if (!yearRes.ok || !recentRes.ok) {
+      throw new Error(`GitHub API responded ${yearRes.status}/${recentRes.status}`);
+    }
+
+    const yearItems = await yearRes.json();
+    const recentItems = await recentRes.json();
+    const latest = Array.isArray(yearItems) ? yearItems[0] : undefined;
+
+    const stats: Stats = {
+      pastYear: countFrom(yearRes, yearItems),
+      recent: countFrom(recentRes, recentItems),
+      lastCommit: latest?.commit?.committer?.date ?? latest?.commit?.author?.date ?? null,
+    };
+
+    cache = { key: cacheKey, stats, at: Date.now() };
+    return stats;
+  } catch (error) {
+    console.warn(`[CommitStats] Could not load stats for ${repo}:`, (error as Error).message);
+    return null;
+  }
+}
+
+const stats = await fetchStats();
+const number = new Intl.NumberFormat("en-US");
+const historyUrl = `https://github.com/${repo}/commits/${branch}`;
+const lastCommitDate = stats?.lastCommit
+  ? new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" }).format(
+      new Date(stats.lastCommit),
+    )
+  : null;
+---
+
+<div class="commit-stats">
+  {
+    stats && (
+      <p class="stats" aria-label="Commit statistics from GitHub">
+        <span class="stat">
+          <span class="value">{number.format(stats.pastYear)}</span>
+          <span class="label">commits in the past year</span>
+        </span>
+        <span class="stat">
+          <span class="dot" aria-hidden="true" />
+          <span class="value accent">{number.format(stats.recent)}</span>
+          <span class="label">in the last {days} days</span>
+        </span>
+      </p>
+    )
+  }
+  <a class="commit-link" href={historyUrl} rel="noopener">
+    {lastCommitDate ? `Last commit ${lastCommitDate} — view history` : "View commit history"}
+  </a>
+</div>
+
+<style>
+  .commit-stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 1rem;
+    margin-top: 0.25rem;
+  }
+
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 1.25rem;
+    margin: 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--sl-color-hairline-light);
+    width: 100%;
+  }
+
+  .stat {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+
+  .value {
+    font-size: var(--sl-text-lg);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--sl-color-white);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .value.accent {
+    color: var(--sl-color-text-accent);
+  }
+
+  .label {
+    font-size: var(--sl-text-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--sl-color-gray-3);
+  }
+
+  .dot {
+    width: 0.45em;
+    height: 0.45em;
+    border-radius: 50%;
+    background-color: var(--sl-color-accent);
+    box-shadow: 0 0 0 0.2em var(--sl-color-accent-low);
+  }
+
+  .commit-link {
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+  }
+
+  .commit-link:hover {
+    color: var(--sl-color-text-accent);
+    text-decoration: underline;
+  }
+</style>

@@ -32,4 +32,9 @@ npm run preview # serve the built site locally
 Edits to content (`src/content/docs/`), components (`src/components/`) and styles
 (`src/styles/`) reload in the browser automatically while `npm run dev` is running.
 The colour palette lives in `src/styles/theme.css`.
+
+The "Active Development" card pulls live commit stats from the GitHub API **at build
+time** (see `src/components/CommitStats.astro`). Builds need network access; if the
+API is rate-limited the component degrades to just a link to the commit history.
+Set `GITHUB_TOKEN` in your build environment to raise the rate limit.
   

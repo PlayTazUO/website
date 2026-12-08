@@ -1,6 +1,6 @@
 ---
 title: TazUO Documentation
-description: The Next Generation Ultima Online Client.
+description: The Modern, Cross-Platform, Ultima Online Client.
 template: splash
 hero:
   title: TazUO
@@ -27,7 +27,7 @@ hero:
 ---
 
 import { CardGrid, Badge, LinkCard, Card } from "@astrojs/starlight/components";
-import { NiceCard, NiceLink } from "@/components";
+import { NiceCard, NiceLink, CommitStats } from "@/components";
 
 
 ## Articles
@@ -53,6 +53,8 @@ import { NiceCard, NiceLink } from "@/components";
 <CardGrid>
   <NiceCard title="Active Development" icon="rocket">
     We're a community developing a client with features **YOU** suggest.
+
+    <CommitStats />
   </NiceCard>
   <NiceCard title="Customizable TTF Font Support" icon="pencil">
     Support for modern fonts - our screens have grown larger but our eyes have
