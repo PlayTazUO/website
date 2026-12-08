@@ -1,0 +1,179 @@
+/*
+ * TazUO "Ember & Ice" theme
+ * ---------------------------------------------------------------
+ * Deep blue-slate surfaces with a fiery ember accent and icy blue
+ * highlights, pulled from the hero artwork (dragon fire + frozen peaks).
+ * Overrides Starlight's design tokens for both colour schemes.
+ */
+
+/* ----------------------------------------------------------- Dark mode */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --sl-color-white: hsl(190 45% 97%);
+  --sl-color-gray-1: hsl(195 28% 92%);
+  --sl-color-gray-2: hsl(199 18% 74%);
+  --sl-color-gray-3: hsl(201 12% 50%);
+  --sl-color-gray-4: hsl(203 14% 30%);
+  --sl-color-gray-5: hsl(205 20% 16%);
+  --sl-color-gray-6: hsl(206 26% 10%);
+  --sl-color-gray-7: hsl(206 28% 8%);
+  --sl-color-black: hsl(206 32% 6%);
+
+  /* Ember accent */
+  --sl-color-accent-low: hsl(22 60% 15%);
+  --sl-color-accent: hsl(22 92% 58%);
+  --sl-color-accent-high: hsl(28 96% 76%);
+
+  /* Supporting hues, tuned to the same temperature */
+  --sl-color-orange-low: hsl(26 60% 16%);
+  --sl-color-orange: hsl(30 92% 62%);
+  --sl-color-orange-high: hsl(34 95% 80%);
+
+  --sl-color-green-low: hsl(165 45% 13%);
+  --sl-color-green: hsl(160 55% 58%);
+  --sl-color-green-high: hsl(158 60% 80%);
+
+  --sl-color-blue-low: hsl(200 55% 14%);
+  --sl-color-blue: hsl(195 90% 65%);
+  --sl-color-blue-high: hsl(192 95% 84%);
+
+  --sl-color-purple-low: hsl(255 30% 18%);
+  --sl-color-purple: hsl(255 55% 72%);
+  --sl-color-purple-high: hsl(255 60% 86%);
+
+  --sl-color-red-low: hsl(352 40% 16%);
+  --sl-color-red: hsl(352 80% 66%);
+  --sl-color-red-high: hsl(352 85% 84%);
+
+  --sl-color-text: var(--sl-color-gray-1);
+  --sl-color-text-accent: var(--sl-color-accent-high);
+  --sl-color-text-invert: var(--sl-color-black);
+  --sl-color-bg: var(--sl-color-black);
+  --sl-color-bg-nav: hsl(206 26% 10% / 0.86);
+  --sl-color-bg-sidebar: var(--sl-color-bg);
+  --sl-color-bg-inline-code: var(--sl-color-gray-5);
+  --sl-color-bg-accent: var(--sl-color-accent-high);
+  --sl-color-hairline-light: hsl(205 20% 18%);
+  --sl-color-hairline: var(--sl-color-gray-6);
+  --sl-color-hairline-shade: var(--sl-color-black);
+  --sl-color-backdrop-overlay: hsl(206 40% 5% / 0.72);
+
+  /* Theme-only helpers */
+  --tuo-ember-glow: hsl(24 95% 55% / 0.22);
+  --tuo-ice-glow: hsl(195 90% 60% / 0.16);
+  --tuo-sheen: hsl(190 40% 90% / 0.06);
+}
+
+/* ---------------------------------------------------------- Light mode */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --sl-color-white: hsl(22 28% 10%);
+  --sl-color-gray-1: hsl(24 22% 13%);
+  --sl-color-gray-2: hsl(25 14% 24%);
+  --sl-color-gray-3: hsl(28 10% 40%);
+  --sl-color-gray-4: hsl(30 10% 54%);
+  --sl-color-gray-5: hsl(34 14% 78%);
+  --sl-color-gray-6: hsl(36 22% 91%);
+  --sl-color-gray-7: hsl(38 30% 96%);
+  --sl-color-black: hsl(40 40% 99%);
+
+  /* Ember accent (darker for contrast on light surfaces) */
+  --sl-color-accent-low: hsl(26 95% 90%);
+  --sl-color-accent: hsl(18 82% 44%);
+  --sl-color-accent-high: hsl(16 88% 32%);
+
+  --sl-color-orange-low: hsl(30 90% 90%);
+  --sl-color-orange: hsl(26 92% 46%);
+  --sl-color-orange-high: hsl(20 85% 30%);
+
+  --sl-color-green-low: hsl(160 55% 88%);
+  --sl-color-green: hsl(162 60% 30%);
+  --sl-color-green-high: hsl(165 65% 22%);
+
+  --sl-color-blue-low: hsl(195 80% 90%);
+  --sl-color-blue: hsl(198 85% 38%);
+  --sl-color-blue-high: hsl(200 90% 26%);
+
+  --sl-color-purple-low: hsl(255 60% 92%);
+  --sl-color-purple: hsl(255 55% 48%);
+  --sl-color-purple-high: hsl(255 60% 32%);
+
+  --sl-color-red-low: hsl(352 70% 92%);
+  --sl-color-red: hsl(352 70% 45%);
+  --sl-color-red-high: hsl(352 75% 32%);
+
+  --sl-color-text: var(--sl-color-gray-2);
+  --sl-color-text-accent: var(--sl-color-accent);
+  --sl-color-text-invert: var(--sl-color-black);
+  --sl-color-bg: var(--sl-color-black);
+  --sl-color-bg-nav: hsl(38 34% 98% / 0.85);
+  --sl-color-bg-sidebar: var(--sl-color-bg);
+  --sl-color-bg-inline-code: var(--sl-color-gray-6);
+  --sl-color-bg-accent: var(--sl-color-accent);
+  --sl-color-hairline-light: var(--sl-color-gray-6);
+  --sl-color-hairline: var(--sl-color-gray-6);
+  --sl-color-hairline-shade: var(--sl-color-gray-6);
+  --sl-color-backdrop-overlay: hsl(25 10% 30% / 0.6);
+
+  --tuo-ember-glow: hsl(24 100% 55% / 0.14);
+  --tuo-ice-glow: hsl(195 90% 55% / 0.14);
+  --tuo-sheen: hsl(30 40% 20% / 0.04);
+}
+
+/* ------------------------------------------------------------- Globals */
+
+/* Frosted navigation bar now that the background is translucent. */
+.header {
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom-color: var(--sl-color-hairline-light) !important;
+}
+
+/* Keep Starlight's built-in card/link surfaces in step with the theme. */
+site-search kbd {
+  background-color: var(--sl-color-gray-5);
+}
+
+.sl-link-card:hover {
+  background-color: var(--sl-color-gray-6);
+}
+
+.expressive-code pre {
+  --code-background: var(--sl-color-gray-6);
+}
+
+.right-sidebar-panel a:not(:hover):not([aria-current="true"]) {
+  color: var(--sl-color-gray-2);
+}
+
+/* Ambient ember + ice glow behind the splash hero. */
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -6rem -2rem auto;
+  height: 130%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 65% at 12% 0%, var(--tuo-ember-glow), transparent 70%),
+    radial-gradient(50% 60% at 88% 8%, var(--tuo-ice-glow), transparent 72%);
+}
+
+/* Soft ember underline under the hero title. */
+.hero h1 {
+  background: linear-gradient(
+    100deg,
+    var(--sl-color-white) 25%,
+    var(--sl-color-accent-high) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

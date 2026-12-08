@@ -16,4 +16,20 @@
 The easiest way to play with TazUO is via our [launcher](https://github.com/bittiez/TUO-Launcher/releases/latest)!
 
 # TazUO features
-Check out our [wiki](../../wiki) for details on all the changes TazUO has made for players!  
+Check out our [wiki](../../wiki) for details on all the changes TazUO has made for players!
+
+# Working on this website
+
+This site is built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build).
+
+```bash
+npm install     # first time only
+npm run dev     # live dev server with hot reload at http://localhost:4321
+npm run build   # production build into ./dist
+npm run preview # serve the built site locally
+```
+
+Edits to content (`src/content/docs/`), components (`src/components/`) and styles
+(`src/styles/`) reload in the browser automatically while `npm run dev` is running.
+The colour palette lives in `src/styles/theme.css`.
+  

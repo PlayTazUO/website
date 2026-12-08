@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
-import catppuccin from "@catppuccin/starlight";
 
 // https://astro.build/config
 export default defineConfig({
@@ -60,13 +59,7 @@ export default defineConfig({
           autogenerate: { directory: "legion", collapsed: true },
         },
       ],
-      plugins: [
-        catppuccin({
-          dark: { flavor: "frappe", accent: "mauve" },
-          light: { flavor: "latte", accent: "sky" },
-        }),
-      ],
-      customCss: ["./src/styles/custom.css"],
+      customCss: ["./src/styles/theme.css", "./src/styles/custom.css"],
     }),
   ],
 });
