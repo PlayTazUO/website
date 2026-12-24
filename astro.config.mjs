@@ -52,11 +52,11 @@ export default defineConfig({
         },
         {
           label: "TazUO Wiki",
-          autogenerate: { directory: "wiki", collapsed: false },
+          items: [{ autogenerate: { directory: "wiki", collapsed: false } }],
         },
         {
           label: "Legion Scripting",
-          autogenerate: { directory: "legion", collapsed: true },
+          items: [{ autogenerate: { directory: "legion", collapsed: true } }],
         },
       ],
       customCss: ["./src/styles/theme.css", "./src/styles/custom.css"],
